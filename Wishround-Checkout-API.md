@@ -137,3 +137,6 @@ POST https://pay.wishround.com/ua/api/v1.0/checkout
 | ------ | ------------------------ |
 | 0      | Ошибок нет               |
 | 1      | Неверная подпись запроса |
+
+# Отладка #
+Для отладки интеграций необходимо использовать "песочницу". Описание и ссылки: [https://github.com/wishround/checkout/wiki/Песочница-для-партнёров](https://github.com/wishround/checkout/wiki/Песочница-для-партнёров)
