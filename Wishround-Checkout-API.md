@@ -68,7 +68,7 @@
 
 
 # Проверка статуса платежа #
-POST https://pay.wishround.com/ua/api/v1.0/checkout
+POST https://pay.wishround.com/ua/api/v1.0/GetCheckout
 ### Параметры запроса ###
 * **merchantId** (обязательный) - *GUID* - идентификатор патнёра
 * **orderId** - *string(50)* - идентификатор заказа на сайте партнёра
