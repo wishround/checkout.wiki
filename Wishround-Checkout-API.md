@@ -15,8 +15,8 @@
 
 # Описание параметров платёжной формы #
 Платежная форма содержит в себе информацию о заказе, информацию о партнёре и другую дополнительную информацию. Для Украины платежная форма должна передаваться на URL **https://pay.wishround.com/ua/InitCheckout** (песочница - **https://sbox1wishround20pay.azurewebsites.net/ua/InitCheckout**). Данные формы должны передаваться в кодировке UTF-8. Для этого необходимо добавить параметр в передаваемую форму:
-`
-```#!html
+
+```
 
 <form accept-charset="UTF-8">…</form>
 ```
@@ -43,8 +43,7 @@
 
 # Пример платёжной формы #
 
-```#!html
-
+```
 <form accept-charset="UTF-8" action="https://pay.wishround.com/ua" method="post">
     <input type="hidden" name="merchantId " value="6c970b1a-dcc4-411a-ad69-989301d149fb" />
     <input type="hidden" name="amount" value="399.99" />
@@ -126,8 +125,6 @@ POST https://pay.wishround.com/ua/api/1.0/GetCheckout
 ### Пример запроса в формате JSON ###
 
 ```
-#!json
-
 {
   "merchantId": "6d3bf1c5-810a-4c4b-a7c1-051ca85011f5",
   "orderId": "cf7e14e8e3d25a7ab",
@@ -138,8 +135,6 @@ POST https://pay.wishround.com/ua/api/1.0/GetCheckout
 ### Пример ответа в формате JSON ###
 
 ```
-#!json
-
 {
   "merchantId": "6d3bf1c5-810a-4c4b-a7c1-051ca85011f5",
   "checkoutId": "bcf4328f-90a4-4f03-b703-aed4bfe3ebe1",
@@ -158,8 +153,6 @@ POST https://pay.wishround.com/ua/api/1.0/GetCheckout
 ### Пример ответа в формате JSON в случае ошибки ###
 
 ```
-#!json
-
 {
    "errors": {
       "code": 1,
