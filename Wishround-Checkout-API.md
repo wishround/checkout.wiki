@@ -102,7 +102,7 @@
 # API методы (v1.0) #
 
 # Проверка статуса платежа #
-POST https://pay.wishround.com/ua/api/v1.0/GetCheckout
+POST https://pay.wishround.com/ua/api/1.0/GetCheckout
 ### Параметры запроса ###
 * **merchantId** (обязательный) - *GUID* - идентификатор патнёра
 * **orderId** - *string(50)* - идентификатор заказа на сайте партнёра
@@ -171,7 +171,7 @@ POST https://pay.wishround.com/ua/api/v1.0/GetCheckout
 ```
   
 # Запуск процесса перевода средств для встраиваемых систем (Integrated checkout) #
-POST https://pay.wishround.com/ua/api/v1.0/StartIntegratedCheckout
+POST https://pay.wishround.com/ua/api/1.0/StartIntegratedCheckout
 ### Параметры запроса ###
 * **merchantId** (обязательный) - *GUID* - идентификатор патнёра
 * **orderId** - *string(50)* - идентификатор заказа на сайте партнёра
@@ -192,7 +192,7 @@ POST https://pay.wishround.com/ua/api/v1.0/StartIntegratedCheckout
   
 
 # Подтверждение перевода средств для встраиваемых систем (Integrated checkout) #
-POST https://pay.wishround.com/ua/api/v1.0/ConfirmIntegratedCheckout
+POST https://pay.wishround.com/ua/api/1.0/ConfirmIntegratedCheckout
 ### Параметры запроса ###
 * **merchantId** (обязательный) - *GUID* - идентификатор патнёра
 * **orderId** - *string(50)* - идентификатор заказа на сайте партнёра
