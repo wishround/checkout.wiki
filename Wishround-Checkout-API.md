@@ -15,9 +15,8 @@
 
 # Описание параметров платёжной формы #
 Платежная форма содержит в себе информацию о заказе, информацию о партнёре и другую дополнительную информацию. Для Украины платежная форма должна передаваться на URL **https://pay.wishround.com/ua/InitCheckout** (песочница - **https://sbox1wishround20pay.azurewebsites.net/ua/InitCheckout**). Данные формы должны передаваться в кодировке UTF-8. Для этого необходимо добавить параметр в передаваемую форму:
-
-```
-#!html
+`
+```#!html
 
 <form accept-charset="UTF-8">…</form>
 ```
@@ -44,8 +43,7 @@
 
 # Пример платёжной формы #
 
-```
-#!html
+```#!html
 
 <form accept-charset="UTF-8" action="https://pay.wishround.com/ua" method="post">
     <input type="hidden" name="merchantId " value="6c970b1a-dcc4-411a-ad69-989301d149fb" />
