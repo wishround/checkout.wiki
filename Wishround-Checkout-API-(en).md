@@ -15,8 +15,9 @@
 
 ### Connecting a Partner to the Service
 
-This document explains how to connect a Partner to the Wishround Service. 
+This document explains how to connect a Partner (Site or Payment Gateway) to the Wishround Service.  
 The service **pay.wishround.com** is used to receive payments for goods by means of amounts accumulated in the wallet at the **Wishround** service. To receive a payment, a partner must be registered in the system, obtain a unique ID and a secret key.
+
 To register, please send the request to [support@wishround.com](mailto:support@wishround.com). The request will be reviewed and if approved, the response letter is sent to the Partner with a unique ID to be used in the payment requests as a value of ‘merchantId’ parameter, and the Secret Key used to sign the payment request.
 
 ### Use Case Workflow
