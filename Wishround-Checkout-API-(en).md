@@ -1,3 +1,4 @@
+![Wishround Logo](https://az798174.vo.msecnd.net/mainprodcdn/a148fa6be0e946d596e572fce0f31eaa3f40d5511a9540bfa11ed5dc62baa22f.png)
 ### Connecting a Partner to the Service
 
 This document explains how to connect a Partner to the Wishround Service. 
