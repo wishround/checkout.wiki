@@ -1,11 +1,11 @@
 ![Wishround Logo](https://az798174.vo.msecnd.net/mainprodcdn/a148fa6be0e946d596e572fce0f31eaa3f40d5511a9540bfa11ed5dc62baa22f.png)
 
 #Content
-[Connecting a Partner to the Service](#connecting-a-partner-to-the-service)  
-[Use Case WorkflowPayment Form Parameters Description](#use-case-workflow)  
-[Payment Form Parameters Description](#payment-form-parameters-description)  
-[List of Checkout API parameters](#list-of-checkout-api-parameters)  
-[Payment Request Signature Forming Algorithm](#payment-request-signature-forming-algorithm)  
+1. [Connecting a Partner to the Service](#connecting-a-partner-to-the-service)  
+1. [Use Case WorkflowPayment Form Parameters Description](#use-case-workflow)  
+1. [Payment Form Parameters Description](#payment-form-parameters-description)  
+1. [List of Checkout API parameters](#list-of-checkout-api-parameters)  
+1. [Payment Request Signature Forming Algorithm](#payment-request-signature-forming-algorithm)  
 
 ### Connecting a Partner to the Service
 
