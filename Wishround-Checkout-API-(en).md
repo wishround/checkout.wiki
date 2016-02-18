@@ -10,16 +10,21 @@ To register, please send the request to [support@wishround.com](mailto:support@w
 3. From the Partner’s website the Customer follows the URL of the Wishround payment service.
 4. The pay.wishround.com service performs user authorization, displays user’s account and wallet details, and suggests paying for goods using Wishround. In case of an insufficient amount, to perform the payment for the goods, the user gets a respective message and a further script is not fulfilled.
 5. The user confirms the payment by clicking the “Pay” button.
-6. As a result of a successful order payment, the web money is credited to the Partner’s wallet in the [Mangopay](Mangopay.com) system and the Wishround system forms and sends a notification about the successful order payment to the Partner’s URL, which was listed in the respective parameter of a payment form.
+6. As a result of a successful order payment, the web money is credited to the Partner’s wallet in the [Mangopay](http://mangopay.com) system and the Wishround system forms and sends a notification about the successful order payment to the Partner’s URL, which was listed in the respective parameter of a payment form.
 7. In the case of an unsuccessful payment the system sends the code and an error description to the Partner’s URL for errors, which was listed in the respective parameter of a payment form. 
 8. The Customer can return to the Partner’s website after completing the order payment.
 
 ### Payment Form Parameters Description
 
-The Payment Form contains information about the order, about the partner and other additional information.  
-* For Ukraine, the payment form must be sent to the URL:  `https://pay.wishround.com/ua/InitCheckout` (sandbox: `https://sbox1wishround20pay.azurewebsites.net/ua/InitCheckout`).
-* For Poland, the payment form must be sent to the URL:  `https://pay.wishround.com/pl/InitCheckout` (sandbox: `https://sbox1wishround20pay.azurewebsites.net/pl/InitCheckout`).
-* For United Kingdom, the payment form must be sent to the URL:  `https://pay.wishround.com/uk/InitCheckout` (sandbox: `https://sbox1wishround20pay.azurewebsites.net/uk/InitCheckout`).
+The Payment Form contains information about the order, about the partner and other additional information.
+The payments form must be sent to the URLs:  
+
+Country | Production Env. | Sandbox Env.
+------------ | ------------- | -------------
+Ukraine | `https://pay.wishround.com/ua/InitCheckout` | `https://sbox1wishround20pay.azurewebsites.net/ua/InitCheckout`
+Poland | `https://pay.wishround.com/pl/InitCheckout` | `https://sbox1wishround20pay.azurewebsites.net/pl/InitCheckout`
+:uk: United Kingdom | `https://pay.wishround.com/uk/InitCheckout` | `https://sbox1wishround20pay.azurewebsites.net/uk/InitCheckout`
+
 
 These forms must be sent in UTF-8 encoding. To do this, you need to add the following parameter to the form:
 `<form accept-charset="UTF-8">…</form>`
