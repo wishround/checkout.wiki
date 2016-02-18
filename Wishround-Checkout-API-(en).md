@@ -113,3 +113,97 @@ Code | Description
 22 | Payment number is not specified (checkoutId)
 23 | Parameter ‘shopUrl’ is not a correct URL address
 24 | Payment has been cancelled by the user
+
+# API Methods
+### The Payment Status Check
+POST `https://pay.wishround.com/ua/api/1.0/GetCheckout`
+
+####Request Parameters
+
+Fields Set | Required | TYPE  | Description
+------------ | ------------- | ------------- | -------------
+merchantId | :white_check_mark: | GUID | partner identifier
+orderId | - | string(50) | identifier of an order on the partner website
+checkoutId | - | string(50) | identifier of a payment in the Wishround service
+hash | :white_check_mark: | string(128) | request signature, formed according to the algorithm described above
+
+One of the parameters **orderId** or **checkoutId** is obligatory to be present as it is used for the payment search
+
+####Response Parameters
+
+Fields Set | TYPE  | Description
+------------ | ------------- | -------------
+merchantId | GUID | Unique partner identifier, it is issued at the registration
+checkoutId | GUID | Payment identifier in the Wishround service
+orderId | string(50) | Order identifier on the partner website
+amount | float | Payment amount
+currency | string(3) | Payment currency represented in the form of a three-symbol code
+description | string(500) | Order description
+statusId | string(20) | Payment status (created, processing, success, fail)
+successUrl | string(200) | Partner URL, where user will be redirected in case of successful payment
+errorUrl | string(200) | Partner URL, where user will be redirected in case of unsuccessful payment trial
+shopUrl | string(200) | Only for payment aggregators - a shop URL, from which a payment is actually made
+hash | string(128) | Payment request signature, formed by the algorithm described above
+
+####The Request Sample in JSON Format
+```json
+{
+  "merchantId": "6d3bf1c5-810a-4c4b-a7c1-051ca85011f5",
+  "orderId": "cf7e14e8e3d25a7ab",
+  "hash": "9ed0e02e1e8439f2babb9697cf7e14e8e3d25a7abce66018adf299ec667068f57c076c4669ee884b7bda9bcde45aeb59f2c0777f3d09e9a6e766b00fdbc66c11"
+}
+```
+
+####The Response Sample in JSON Format
+```json
+{
+  "merchantId": "6d3bf1c5-810a-4c4b-a7c1-051ca85011f5",
+  "checkoutId": "bcf4328f-90a4-4f03-b703-aed4bfe3ebe1",
+  "orderId": "cf7e14e8e3d25a7ab",
+  "amount": 399.0,
+  "currency": "UAH",
+  "description": "Jack Daniel's Tennessee Honey 0.7L 35%",
+  "statusId": "created",
+  "successUrl": "http://myshop.com/redirecturl",
+  "errorUrl": "http://myshop.com/payerror",
+  "shopUrl": null,
+  "hash": "57b8f7d9c98ed2dc1e5b3f027f25e4f40525474291230146362c7585244d840d5b7f8fb0775d050543d134aae8877bf4a3923c93958cb49631c83356d271b13d"
+}
+```
+
+####The Response in Case of Error Sample in JSON Format 
+```json
+{
+   "errors": {
+      "code": 1,
+      "error": " Invalid Signature"
+   }
+}
+```
+
+####Error codes (API)
+Code | Error Description
+------------ | -------------
+0 | No errors
+1 | Invalid signature hash
+2 | Invalid request length
+3 | Empty request 
+4 | Invalid request format
+5 | Invalid partner identifier (merchantId)
+6 | Invalid request parameter
+7 | Internal error
+8 | Access to this method is denied for this partner
+9 | Payment is not found in the Wishround service
+10 | Insufficient amount on the account of the payer
+11 | Payer is not found in the Wishround service
+12 | Security system error
+
+####Debugging
+For debugging integrations, it is necessary to use a "sandbox."  
+Description and links: [sandbox](https://github.com/wishround/checkout/wiki/Песочница-для-партнёров)
+
+####Changes history
+Date | The changes
+------------ | -------------
+29.01.2016 | The final version of the document
+09.02.2016 | Added Error Code (FORM) #24
