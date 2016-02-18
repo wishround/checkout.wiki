@@ -1,0 +1,1 @@
+[Connecting a Partner to the Service](https://github.com/wishround/checkout/wiki/Wishround-Checkout-API-(en)#connecting-a-partner-to-the-service)
