@@ -1,4 +1,15 @@
 ![Wishround Logo](https://az798174.vo.msecnd.net/mainprodcdn/a148fa6be0e946d596e572fce0f31eaa3f40d5511a9540bfa11ed5dc62baa22f.png)
+
+#Context
+[Connecting a Partner to the Service](https://github.com/wishround/checkout/wiki/Wishround-Checkout-API-(en)#connecting-a-partner-to-the-service)
+
+[Use Case WorkflowPayment Form Parameters Description](https://github.com/wishround/checkout/wiki/Wishround-Checkout-API-(en)#use-case-workflow)
+
+[Payment Form Parameters Description](https://github.com/wishround/checkout/wiki/Wishround-Checkout-API-(en)#payment-form-parameters-description)
+
+[List of Checkout API parameters](https://github.com/wishround/checkout/wiki/Wishround-Checkout-API-(en)#list-of-checkout-api-parameters)
+
+[Payment Request Signature Forming Algorithm](https://github.com/wishround/checkout/wiki/Wishround-Checkout-API-(en)#payment-request-signature-forming-algorithm)
 ### Connecting a Partner to the Service
 
 This document explains how to connect a Partner to the Wishround Service. 
