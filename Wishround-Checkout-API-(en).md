@@ -65,3 +65,37 @@ Fields Set | Required | TYPE  | Description
 	<input type="submit" value="Pay" />
 </form>
 ```
+### IMPORTANT Remarks :heavy_exclamation_mark:
+1. The dot (.) delimiter must be used as a decimal delimiter in the payment amount. 
+2. For the **successUrl** and **errorUrl** values the general parameter success with a numeric value of 1 or 0 will be added, this is necessary to indicate the success/failure of payment respectively.  The value of this parameter must be taken into account if ‘successUrl’ and ‘errorUrl’ are sent to the same URL address.
+3. For the **successUrl** and **errorUrl** values the general parameter checkoutid will be added with a string value (string[50]),  indicating the number of payment in the Wishround service. Please note, that in case of some errors this option may not be available.
+4. For the **errorUrl** value, the parameter **errnum** will be added, containing an error code (error codes are described below)
+
+### Error Codes (FORM)
+Code | Description
+------------ | -------------
+0 | No errors
+1 | System error
+2 | Partner identifier is not specified (merchantId)
+3 | Wrong partner identifier (merchantId)
+4 | Internal error during checking a partner identifier (merchantId)
+5 | Unregistered partner identifier (merchantId)
+6 | Payment amount is not specified (amount)
+7 | Insufficient amount (amount)
+8 | Amount is in the wrong format (amount)
+9 | Payment currency is not specified (currency)
+10 | Invalid currency (currency)
+11 | Order number is not specified (orderId)
+12 | Form type is not specified (formType)
+13 | Invalid form type (formType)
+14 | Parameter ‘successUrl’ is not a correct URL address
+15 | Parameter ‘errorUrl’ is not a correct URL address
+16 | Request from an invalid IP address 
+17 | Accepting payments for this partner is disabled
+18 | Request signature hash is not specified (hash)
+19 | Invalid request signature hash (hash)
+20 | Internal server error
+21 | Wrong payment number (checkoutId)
+22 | Payment number is not specified (checkoutId)
+23 | Parameter ‘shopUrl’ is not a correct URL address
+24 | Payment has been cancelled by the user
