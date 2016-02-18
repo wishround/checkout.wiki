@@ -14,3 +14,54 @@ To register, please send the request to [support@wishround.com](mailto:support@w
 7. In the case of an unsuccessful payment the system sends the code and an error description to the Partner’s URL for errors, which was listed in the respective parameter of a payment form. 
 8. The Customer can return to the Partner’s website after completing the order payment.
 
+### Payment Form Parameters Description
+
+The Payment Form contains information about the order, about the partner and other additional information.  
+* For Ukraine, the payment form must be sent to the URL:  `https://pay.wishround.com/ua/InitCheckout` (sandbox: `https://sbox1wishround20pay.azurewebsites.net/ua/InitCheckout`).
+* For Poland, the payment form must be sent to the URL:  `https://pay.wishround.com/pl/InitCheckout` (sandbox: `https://sbox1wishround20pay.azurewebsites.net/pl/InitCheckout`).
+* For United Kingdom, the payment form must be sent to the URL:  `https://pay.wishround.com/uk/InitCheckout` (sandbox: `https://sbox1wishround20pay.azurewebsites.net/uk/InitCheckout`).
+
+These forms must be sent in UTF-8 encoding. To do this, you need to add the following parameter to the form:
+`<form accept-charset="UTF-8">…</form>`
+
+### List of Checkout API parameters
+Fields Set | Required | TYPE  | Description
+------------ | ------------- | ------------- | -------------
+**merchantId** | :white_check_mark: | GUID | Unique identifier of a partner, it is provided upon registration
+**amount** | :white_check_mark: | float | Amount of payment
+**currency** | :white_check_mark: | string(3) | Currency of payment represented in the form of a three-symbol code ISO 4217 (currently UAH, EUR, USD, GBP is supported)
+**orderId** | :white_check_mark: | string(50) | Identifier of the order on the partner website (it must be unique)
+**description** | - |  string(500) | Description of the order
+**tag** | - |  string(500) | Additional information, can be used by partner to associate the payment
+**formType** | :white_check_mark: | ["popup", "window"] | A type of the form, available values are popup or window (currently only the ‘popup’ type is supported)
+**successUrl** | - | string(200) | Partner URL, where user will be redirected in case of successful payment
+**errorUrl** | - | string(200) | Partner URL, where user will be redirected in case of unsuccessful payment trial
+**shopUrl**  | - | string(200) | Only for payment aggregators - a shop URL, from which a payment is actually made
+**hash** | :white_check_mark: | string(128) | Payment request signature. Please see below the signature forming algorithm
+
+
+
+
+
+### Payment Request Signature Forming Algorithm
+1. Sort all the parameters passed in the request in alphabetical order.
+2. For each parameter form pairs of ‘key=value’ and concatenate them into one string.
+3. Concatenate the resulting string with a secret key (secretKey), provided upon registration of a partner.
+4. For the string obtained in the third step, calculate a hash with a sha512 algorithm. The resulting string is used as the payment request signature.
+5. ** The fields with the ‘null’ value must NOT be used when forming the signature! **
+
+### Example of the Payment Form
+```html
+<form accept-charset="UTF-8" action="https://pay.wishround.com/pl" method="post">
+	<input type="hidden" name="merchantId " value="6c970b1a-dcc4-411a-ad69-989301d149fb" />
+	<input type="hidden" name="amount" value="399.99" />
+	<input type="hidden" name="currency " value="UAH" />
+	<input type="hidden" name="orderId " value="cf7e14e8e3d25a7ab" />
+	<input type="hidden" name="description" value="Jack Daniel's Tennessee Honey 0.7L 35%" />
+	<input type="hidden" name="formType " value="popup" />
+	<input type="hidden" name="successUrl " value="http://myshop.com/redirecturl" />
+	<input type="hidden" name="errorUrl " value="http://myshop.com/payerror" />
+	<input type="hidden" name="hash" value="83af7d9c98ed2dc1e5b3f027f25e4f40525474291230146362c7585244d840d5b7f8fb0775d050543d134aae8877bf4a3923c93958cb49631c83356d27165676" />
+	<input type="submit" value="Pay" />
+</form>
+```
