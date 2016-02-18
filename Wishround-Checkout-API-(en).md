@@ -6,6 +6,12 @@
 1. [Payment Form Parameters Description](#payment-form-parameters-description)  
 1. [List of Checkout API parameters](#list-of-checkout-api-parameters)  
 1. [Payment Request Signature Forming Algorithm](#payment-request-signature-forming-algorithm)  
+1. [Example of the Payment Form](#example-of-the-payment-form)  
+1. [IMPORTANT Remarks](#important-remarks-heavy_exclamation_mark)  
+1. [Error Codes (FORM)](#error-codes-form)  
+1. [API Methods](#api-methods)  
+1. [The Payment Status Check](#the-payment-status-check)  
+1. [Debugging](#debugging)    
 
 ### Connecting a Partner to the Service
 
