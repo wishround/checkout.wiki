@@ -224,6 +224,7 @@ POST https://pay.wishround.com/ua/api/1.0/ConfirmIntegratedCheckout
 
 # Возврат средств платежа (Refund Checkout) [в разработке] #
 POST https://pay.wishround.com/ua/api/1.0/RefundCheckout
+
 Данный метод запускает процесс возврата средств на внутренний кошелёк Wishround.
 
 ### Параметры запроса ###
