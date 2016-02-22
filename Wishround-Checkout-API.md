@@ -223,8 +223,7 @@ POST https://pay.wishround.com/ua/api/1.0/ConfirmIntegratedCheckout
 Для отладки интеграций необходимо использовать "песочницу". Описание и ссылки: [https://github.com/wishround/checkout/wiki/Песочница-для-партнёров](https://github.com/wishround/checkout/wiki/Песочница-для-партнёров)
 
 # Возврат средств платежа (Refund Checkout) [в разработке] #
-POST https://pay.wishround.com/ua/api/1.0/RefundCheckout
-
+POST https://pay.wishround.com/ua/api/1.0/RefundCheckout  
 Данный метод запускает процесс возврата средств на внутренний кошелёк Wishround.
 
 ### Параметры запроса ###
