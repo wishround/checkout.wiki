@@ -35,11 +35,11 @@ To register, please send the request to [support@wishround.com](mailto:support@w
 The Payment Form contains information about the order, about the partner and other additional information.
 The payments form must be sent to the URLs:  
 
-Country | Production Env. | Sandbox Env.
------------- | ------------- | -------------
-Ukraine | `https://pay.wishround.com/ua/InitCheckout` | `https://sbox1wishround20pay.azurewebsites.net/ua/InitCheckout`
-Poland | `https://pay.wishround.com/pl/InitCheckout` | `https://sbox1wishround20pay.azurewebsites.net/pl/InitCheckout`
-:uk: United Kingdom | `https://pay.wishround.com/uk/InitCheckout` | `https://sbox1wishround20pay.azurewebsites.net/uk/InitCheckout`
+Country | Production Env.
+------------ | -------------
+Ukraine | `https://pay.wishround.com/ua/InitCheckout`
+Poland | `https://pay.wishround.com/pl/InitCheckout`
+:uk: United Kingdom | `https://pay.wishround.com/uk/InitCheckout`
 
 
 These forms must be sent in UTF-8 encoding. To do this, you need to add the following parameter to the form:
@@ -206,8 +206,7 @@ Code | Error Description
 12 | Security system error
 
 ####Debugging
-For debugging integrations, it is necessary to use a "sandbox."  
-Description and links: [sandbox](https://github.com/wishround/checkout/wiki/Песочница-для-партнёров)
+For debugging integrations, it is necessary to use a "sandbox"  
 
 ####Changes history
 Date | The changes
